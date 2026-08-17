@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babcock CyberSafe — Prototype</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login">
+  <div class="login-box">
+    <div class="logo"><div class="logo-mark">C</div><span>Babcock CyberSafe</span></div>
+    <h1>Welcome back</h1>
+    <p>Babcock Cyber Threat Reporting & Awareness Platform</p>
+    <div class="field"><label>Babcock email</label><input id="email" value="elizabeth@student.babcock.edu.ng"></div>
+    <div class="field"><label>Password</label><input type="password" value="password"></div>
+    <div class="field"><label>Sign in as</label><select id="loginRole"><option value="student">Student / Staff</option><option value="admin">Babcock Security Administrator</option></select></div>
+    <button class="btn" style="width:100%" onclick="login()">Sign in</button>
+    <div class="demo">Prototype demonstration only.</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+<aside class="side">
+  <div class="logo"><div class="logo-mark">C</div><span>Babcock CyberSafe</span></div>
+  <div class="nav">
+    <button class="active" data-page="dashboard" onclick="showPage('dashboard',this)">Dashboard</button>
+    <button data-page="report" onclick="showPage('report',this)">Report Incident</button>
+    <button data-page="awareness" onclick="showPage('awareness',this)">Awareness Hub</button>
+    <button data-page="reports" onclick="showPage('reports',this)">My Reports</button>
+    <button data-page="admin" id="adminNav" onclick="showPage('admin',this)">Admin Dashboard</button>
+    <button data-page="notifications" onclick="showPage('notifications',this)">Notifications</button>
+  </div>
+  <div class="side-footer"><b>Prototype Mode</b><br><br>Demonstrates the proposed student/staff and administrator workflows.</div>
+</aside>
+
+<main class="main">
+<div class="top">
+  <div><h1 id="pageTitle">Student Dashboard</h1><div class="sub">Babcock Cyber Threat Reporting and Awareness Platform</div></div>
+  <div class="user"><span id="roleLabel" class="muted">Student</span><div class="avatar">EA</div></div>
+</div>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+<div class="hero"><h2>Stay alert. Report early.</h2><p>Report suspected phishing, account compromise, social engineering, data exposure and other cyber incidents. You can report anonymously.</p><button class="btn" onclick="showPage('report')">Report a Threat</button></div>
+<div class="grid">
+<div class="card"><div class="muted">Reports submitted</div><div class="metric">4</div></div>
+<div class="card"><div class="muted">Awareness progress</div><div class="metric">72%</div></div>
+<div class="card"><div class="muted">Open cases</div><div class="metric">1</div></div>
+</div><div style="height:18px"></div>
+<div class="grid2">
+<div class="card"><h3>Quick actions</h3><p class="muted">Submit a suspected cyber incident or improve your security knowledge.</p><div class="actions"><button class="btn" onclick="showPage('report')">Submit Incident</button><button class="btn secondary" onclick="showPage('awareness')">Learn & Take Quiz</button></div></div>
+<div class="card"><h3>Latest alert</h3><p><b>Phishing campaign reported on Babcock</b></p><p class="muted">Several users reported messages impersonating Babcock administrators.</p><button class="btn secondary" onclick="showPage('notifications')">View alert</button></div>
+</div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="page">
+<div class="notice"><b>Privacy:</b> You may submit anonymously. Do not include passwords or other unnecessary sensitive information in your report.</div>
+<div class="card"><h3>Submit a Cyber Incident</h3><p class="muted">Provide enough information for the Babcock security team to investigate.</p>
+<form class="form" onsubmit="submitReport(event)">
+<div class="row">
+<div class="field"><label>Incident type</label><select required><option value="">Select type</option><option>Phishing / suspicious message</option><option>Account compromise</option><option>Social engineering</option><option>Data exposure</option><option>Malware / suspicious file</option><option>Other</option></select></div>
+<div class="field"><label>When did it happen?</label><input type="datetime-local" required></div>
+</div>
+<div class="field"><label>What happened?</label><textarea required placeholder="Describe what you noticed..."></textarea></div>
+<div class="row">
+<div class="field"><label>Suspicious link / sender (optional)</label><input placeholder="e.g. security@unknown-domain.com"></div>
+<div class="field"><label>Evidence (prototype)</label><input type="file"></div>
+</div>
+<label class="check"><input type="checkbox"> Submit anonymously</label>
+<button class="btn" type="submit">Submit Report</button>
+</form></div>
+</section>
+
+<!-- AWARENESS -->
+<section id="awareness" class="page">
+<div class="hero"><h2>Awareness Hub</h2><p>Short, practical security lessons designed for Babcock students and staff. Complete lessons and quizzes to improve your awareness score.</p></div>
+<div class="lesson-grid">
+<div class="lesson"><div class="tag">PHISHING • 5 MIN</div><h4>Spot a suspicious email</h4><p class="muted">Identify urgent language, fake domains, suspicious links and unexpected attachments.</p><div class="progress"><div style="width:75%"></div></div><button class="btn secondary" onclick="lesson()">Continue</button></div>
+<div class="lesson"><div class="tag">ACCOUNT SECURITY • 4 MIN</div><h4>Protect your student account</h4><p class="muted">Understand strong passwords, MFA and what to do after suspected credential compromise.</p><div class="progress"><div style="width:35%"></div></div><button class="btn secondary" onclick="quiz()">Take quiz</button></div>
+<div class="lesson"><div class="tag">SOCIAL ENGINEERING • 6 MIN</div><h4>Don't be manipulated</h4><p class="muted">Recognise impersonation, pressure tactics and requests for confidential information.</p><div class="progress"><div style="width:0%"></div></div><button class="btn secondary" onclick="toast('Lesson added to your learning queue.')">Start</button></div>
+<div class="lesson"><div class="tag">SIMULATION • 3 MIN</div><h4>Phishing challenge</h4><p class="muted">Test whether you can distinguish a legitimate Babcock message from a phishing attempt.</p><button class="btn" onclick="quiz()">Begin challenge</button></div>
+</div>
+</section>
+
+<!-- REPORTS -->
+<section id="reports" class="page">
+<div class="card"><h3>My Incident Reports</h3><p class="muted">Track the status of reports submitted through this account.</p>
+<table class="table"><thead><tr><th>Case ID</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+<tbody><tr><td>BCR-1042</td><td>Phishing</td><td>15 Aug 2026</td><td><span class="status review">Under Review</span></td></tr><tr><td>BCR-0981</td><td>Account compromise</td><td>02 Aug 2026</td><td><span class="status resolved">Resolved</span></td></tr><tr><td>BCR-0914</td><td>Suspicious link</td><td>25 Jul 2026</td><td><span class="status resolved">Resolved</span></td></tr></tbody></table>
+<div class="actions"><button class="btn secondary" onclick="caseTimeline()">View BCR-1042 timeline</button></div>
+</div></section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+<div class="grid"><div class="card"><div class="muted">Total reports</div><div class="metric">128</div></div><div class="card"><div class="muted">Open cases</div><div class="metric">19</div></div><div class="card"><div class="muted">Phishing reports</div><div class="metric">61</div></div></div>
+<div style="height:18px"></div>
+<div class="grid2">
+<div class="card"><h3>Incident queue</h3><p class="muted">Triage, assign and escalate incoming reports.</p>
+<table class="table"><thead><tr><th>ID</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead>
+<tbody><tr><td>BCR-1042</td><td>Phishing</td><td>High</td><td><span class="status review">Under Review</span></td></tr><tr><td>BCR-1041</td><td>Account compromise</td><td>Critical</td><td><span class="status esc">Escalated</span></td></tr><tr><td>BCR-1040</td><td>Social engineering</td><td>Medium</td><td><span class="status new">New</span></td></tr><tr><td>BCR-1039</td><td>Data exposure</td><td>High</td><td><span class="status resolved">Resolved</span></td></tr></tbody></table>
+<div class="actions"><button class="btn" onclick="toast('BCR-1040 assigned to Security Team A.')">Assign selected case</button><button class="btn danger" onclick="toast('Case escalated to the incident response lead.')">Escalate</button></div>
+</div>
+<div class="card"><h3>Threat trends</h3><p class="muted">Last 30 days</p><p><b>Phishing</b></p><div class="progress"><div style="width:82%"></div></div><p><b>Account compromise</b></p><div class="progress"><div style="width:48%"></div></div><p><b>Social engineering</b></p><div class="progress"><div style="width:31%"></div></div><p><b>Data exposure</b></p><div class="progress"><div style="width:20%"></div></div><button class="btn secondary" onclick="toast('Analytics export simulated.')">Export analytics</button></div>
+</div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="page">
+<div class="card"><h3>Notifications & Security Alerts</h3>
+<div class="timeline">
+<div class="event"><b>Babcock phishing alert</b><p>17 Aug 2026 • Security Team</p><p>Multiple reports reference a message impersonating Babcock administrators. Avoid clicking links and report suspicious messages.</p></div>
+<div class="event"><b>Case BCR-1042 updated</b><p>16 Aug 2026 • Under Review</p><p>Your report has been received and is being assessed by the Babcock security team.</p></div>
+<div class="event"><b>Awareness reminder</b><p>15 Aug 2026 • Awareness Hub</p><p>Complete the phishing lesson and quiz to improve your awareness score.</p></div>
+</div></div>
+</section>
+
+</main></div>
+
+<div id="modal" class="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">Details</h3><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
